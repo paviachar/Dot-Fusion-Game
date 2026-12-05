@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dot Fusion | Chain Reaction Game</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <h1>DOT FUSION</h1>
+            <p>Think • Drop • React • Win</p>
+        </header>
+
+        <!-- Setup Screen -->
+        <section id="setupScreen" class="panel">
+
+            <h2>Welcome to Dot Fusion</h2>
+
+            <p class="description">
+                Select the number of players to start the game.
+            </p>
+
+            <h3>Number of Players</h3>
+
+            <div class="player-options">
+
+                <button class="player-btn active" data-players="2">2</button>
+                <button class="player-btn" data-players="3">3</button>
+                <button class="player-btn" data-players="4">4</button>
+                <button class="player-btn" data-players="5">5</button>
+                <button class="player-btn" data-players="6">6</button>
+
+            </div>
+
+            <button id="startBtn" class="primary-btn">
+                Start Game
+            </button>
+
+            <div class="rules">
+
+                <h3>How to Play</h3>
+
+                <ul>
+                    <li>Each player gets a different dot color.</li>
+                    <li>Place a dot on an empty cell or your own cell.</li>
+                    <li>Corner cells burst at 2 dots.</li>
+                    <li>Edge cells burst at 3 dots.</li>
+                    <li>Middle cells burst at 4 dots.</li>
+                    <li>Bursts spread dots to neighboring cells.</li>
+                    <li>Eliminate all other players to win.</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+        <!-- Game Screen -->
+        <section id="gameScreen" class="panel hidden">
+
+            <div class="game-header">
+
+                <div class="turn-info">
+                    <span id="turnDot"></span>
+                    <span id="turnText">Red's Turn</span>
+                </div>
+
+                <p class="board-info">8 Rows × 6 Columns</p>
+
+            </div>
+
+            <div id="playerStatus" class="player-status"></div>
+
+            <div id="gameBoard" class="game-board"></div>
+
+            <div id="winnerMessage" class="winner hidden"></div>
+
+            <div class="game-buttons">
+
+                <button id="restartBtn" class="primary-btn">
+                    Restart Game
+                </button>
+
+                <button id="changeBtn" class="secondary-btn">
+                    Change Players
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>DOT FUSION | Chain Reaction Strategy Game</p>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
